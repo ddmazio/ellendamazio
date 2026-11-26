@@ -28,7 +28,7 @@
   --fs-ui: 15px;
   --fs-small: 14px;
   --fs-tag: 13px;
-  --fs-bio: 18px;
+  --fs-bio: 16px;
   --fs-card: 18px;
   --fs-title: clamp(28px, 2.6vw, 40px);
 
@@ -52,7 +52,6 @@
     --margin: 20px;
     --section-gap: 48px;
     --footer-gap: 56px;
-    --fs-bio: 17px;
   }
 }
 
@@ -219,7 +218,7 @@ ul, ol { margin: 0; padding: 0; }
 .footer {
   display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
   margin-top: var(--footer-gap);
-  font-size: var(--fs-ui); color: var(--ink-2);
+  font-size: var(--fs-body); color: var(--ink-2);
 }
 .footer__links { display: flex; gap: 40px; }
 .footer a:hover { color: var(--ink); }
