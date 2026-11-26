@@ -13,6 +13,18 @@
     document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
   }
 
+  /* ---------- Images and videos fade in when they load ---------- */
+  if (!reduce) {
+    document.querySelectorAll(".card__media img, .card__media video, .case-hero img, .case-hero video, .gallery img, .gallery video, .case-section__body img, .case-section__body video, .fun-item__media img, .fun-item__media video, .about__still").forEach((m) => {
+      const ready = m.tagName === "VIDEO" ? m.readyState >= 2 : (m.complete && m.naturalWidth > 0);
+      if (ready) return;
+      m.classList.add("fade-media");
+      const done = () => m.classList.add("is-loaded");
+      m.addEventListener(m.tagName === "VIDEO" ? "loadeddata" : "load", done, { once: true });
+      m.addEventListener("error", done, { once: true });
+    });
+  }
+
   /* ---------- Clock: visitor's city and time ---------- */
   const clocks = document.querySelectorAll("[data-clock]");
   if (clocks.length) {
@@ -68,11 +80,18 @@
       cards.filter((c) => c.hidden).forEach((c) => cols[1].appendChild(c));
     };
 
-    pills.forEach((p) => p.addEventListener("click", () => {
-      pills.forEach((q) => q.setAttribute("aria-pressed", String(q === p)));
-      const f = p.dataset.filter;
+    const apply = (f) => {
       cards.forEach((c) => { c.hidden = f !== "all" && !c.dataset.categories.split(" ").includes(f); });
       layout();
+    };
+    pills.forEach((p) => p.addEventListener("click", () => {
+      if (p.getAttribute("aria-pressed") === "true") return;
+      pills.forEach((q) => q.setAttribute("aria-pressed", String(q === p)));
+      const f = p.dataset.filter;
+      if (reduce) { apply(f); return; }
+      grid.classList.add("is-fading");
+      clearTimeout(grid._t);
+      grid._t = setTimeout(() => { apply(f); requestAnimationFrame(() => grid.classList.remove("is-fading")); }, 160);
     }));
     layout();
     mobile.addEventListener("change", layout);
@@ -83,10 +102,18 @@
   if (indexLinks.length && "IntersectionObserver" in window) {
     const byId = new Map(indexLinks.map((a) => [a.getAttribute("href").slice(1), a]));
     const sections = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+    const list = indexLinks[0].closest(".case-index");
+    const dot = document.createElement("span");
+    dot.className = "case-index__dot"; dot.setAttribute("aria-hidden", "true");
+    list.appendChild(dot);
     const setCurrent = (id) => indexLinks.forEach((a) => {
       const on = a === byId.get(id);
       a.classList.toggle("is-current", on);
-      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      if (on) {
+        a.setAttribute("aria-current", "true");
+        dot.style.transform = `translateY(${a.offsetTop + a.offsetHeight / 2 - 4}px)`;
+        dot.classList.add("is-on");
+      } else a.removeAttribute("aria-current");
     });
     const io = new IntersectionObserver((entries) => {
       const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
@@ -171,6 +198,20 @@
         update();
       });
       row.addEventListener("pointermove", (e) => { if (!dragging && preview.classList.contains("is-visible")) place(preview, row, e.clientX); });
+    });
+    // Keyboard: focus shows the item's image, like hover does
+    rows.forEach((row) => {
+      row.addEventListener("focus", () => {
+        rows.forEach((r) => r.classList.toggle("is-active", r === row));
+        preview.replaceChildren(mediaFor(row));
+        preview.classList.add("is-visible");
+        const t = row.querySelector(".fun-row__title").getBoundingClientRect();
+        const m = preview.firstElementChild;
+        const update = () => place(preview, row, t.right);
+        m.addEventListener(m.tagName === "IMG" ? "load" : "loadeddata", update, { once: true });
+        update();
+      });
+      row.addEventListener("blur", () => { preview.classList.remove("is-visible"); row.classList.remove("is-active"); });
     });
     index.addEventListener("pointerleave", () => { preview.classList.remove("is-visible"); rows.forEach((r) => r.classList.remove("is-active")); });
     index.addEventListener("pointerdown", (e) => {
