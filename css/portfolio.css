@@ -159,12 +159,12 @@ ul, ol { margin: 0; padding: 0; }
 .menu__list { list-style: none; }
 .menu__link {
   position: relative;
-  display: flex; align-items: baseline; gap: 14px;
-  padding: 6px 0; font-size: var(--fs-card); color: var(--ink-nav);
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 3px 0; font-size: var(--fs-ui); color: var(--ink-nav);
   transition: color .2s;
 }
-.menu__num { color: var(--ink-2); min-width: 30px; }
-.menu__arrow { margin-left: auto; color: var(--ink-2); transition: transform .2s; }
+.menu__num { color: var(--ink-2); min-width: 24px; font-variant-numeric: tabular-nums; }
+.menu__arrow { margin-left: auto; color: var(--ink-2); font-size: var(--fs-small); transition: transform .2s; }
 .menu__link:hover { color: var(--ink); }
 .menu__link:hover .menu__arrow { transform: translateX(3px); }
 .menu__link[aria-current="page"] { color: var(--ink); }
@@ -233,7 +233,8 @@ ul, ol { margin: 0; padding: 0; }
 .tagline { display: flex; align-items: center; gap: 8px; font-size: var(--fs-tag); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 .tagline .marker { transform: none; }
 .case-title { font-size: var(--fs-title); line-height: 1.2; margin-top: 10px; max-width: 24ch; }
-.case-summary { margin-top: 20px; max-width: 62ch; color: var(--ink); }
+.case-summary { margin-top: 20px; max-width: 84ch; color: var(--ink); }
+.case-summary p { line-height: 1.6; }
 .case-summary p + p { margin-top: 1em; }
 
 .case-hero { margin: 0; background: var(--placeholder); }
@@ -291,7 +292,7 @@ ul, ol { margin: 0; padding: 0; }
 .gallery > * { grid-column: span 1; width: 100%; margin: 0; background: var(--placeholder); }
 .gallery > .is-full, .gallery > :only-child { grid-column: 1 / -1; }
 .gallery img, .gallery video { width: 100%; }
-.case-note { margin-top: 32px; max-width: 62ch; color: var(--ink-2); font-size: var(--fs-ui); }
+.case-note { margin-top: 32px; max-width: 84ch; color: var(--ink-2); font-size: var(--fs-ui); }
 .case-note a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Pager */
