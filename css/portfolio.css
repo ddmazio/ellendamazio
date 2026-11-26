@@ -409,7 +409,8 @@ ul, ol { margin: 0; padding: 0; }
 .fun-preview.is-visible { display: block; }
 .fun-preview img, .fun-preview video, .fun-stamp img, .fun-stamp video { width: 100%; }
 .fun-stamps { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
-.fun-stamp { position: absolute; width: 200px; }
+.fun-stamp { position: absolute; width: 200px; transition: opacity .4s ease; }
+.fun-stamp.is-out { opacity: 0; }
 
 .fun-grid { display: none; columns: 3; column-gap: 20px; }
 .is-grid .fun-grid { display: block; }

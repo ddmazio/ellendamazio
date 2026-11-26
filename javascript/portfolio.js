@@ -150,7 +150,7 @@
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   }
 
-  /* ---------- Fun: hover preview, drag for fun, grid ---------- */
+  /* ---------- Fun: drag for fun, keyboard preview, grid ---------- */
   const fun = document.querySelector("[data-fun]");
   if (fun) {
     const index = fun.querySelector(".fun-index");
@@ -187,17 +187,12 @@
             s.style.left = `${Math.min(Math.max(0, e.clientX - box.left - 100), box.width - 200)}px`;
             s.style.top = `${e.clientY - box.top - 80}px`;
             lastStamped = row; moved = true;
+            // each image fades out on its own about 1 s later
+            setTimeout(() => { s.classList.add("is-out"); setTimeout(() => s.remove(), 400); }, reduce ? 600 : 1000);
           }
           return;
         }
-        preview.replaceChildren(mediaFor(row));
-        preview.classList.add("is-visible");
-        const m = preview.firstElementChild;
-        const update = () => place(preview, row, e.clientX);
-        m.addEventListener(m.tagName === "IMG" ? "load" : "loadeddata", update, { once: true });
-        update();
       });
-      row.addEventListener("pointermove", (e) => { if (!dragging && preview.classList.contains("is-visible")) place(preview, row, e.clientX); });
     });
     // Keyboard: focus shows the item's image, like hover does
     rows.forEach((row) => {
@@ -223,7 +218,6 @@
     window.addEventListener("pointerup", () => {
       if (!dragging) return;
       dragging = false;
-      if (!moved) stamps.replaceChildren(); // a click clears the collage
     });
 
     if (toggle) toggle.addEventListener("click", () => {
