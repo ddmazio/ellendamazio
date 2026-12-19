@@ -14,6 +14,12 @@
   </url>
 
   <url>
+    <loc>https://ellendamazio.com/pulse.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
     <loc>https://ellendamazio.com/ting.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.9</priority>
