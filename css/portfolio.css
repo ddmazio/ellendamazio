@@ -1085,6 +1085,10 @@ html { scroll-padding-top: calc(var(--masthead-h, 64px) + 14px); }
 .case-section__body .part__fig--tall .project-stage__frame { aspect-ratio: auto; height: 640px; }
 .case-section__body .part__fig--tall .project-stage__frame > img { width: auto; max-width: 86%; object-fit: contain; border-radius: 0; }
 .case-section__body .part__fig--tall .is-wide > img { width: 86%; height: auto; }
+/* Close-up of one piece of a screen, so the text inside it can be read */
+.is-close > picture { display: contents; }
+.is-close source { display: none; }
+.case-section__body .part__fig--tall .is-close img { width: min(86%, 430px); max-width: none; height: auto; border-radius: 0; }
 .part__row--spaced { margin-top: 40px; }
 .part__row--spaced .part__side .part__text { margin-top: 10px; }
 .part__source { margin-top: 14px; }
