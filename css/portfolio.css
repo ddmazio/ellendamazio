@@ -1121,3 +1121,6 @@ html { scroll-padding-top: calc(var(--masthead-h, 64px) + 14px); }
   .case-section__body .part__fig--tall .project-stage__frame { aspect-ratio: auto; height: 520px; }
   .case-section__body .part__fig--tall .is-wide { height: auto; padding: 24px 0; }
 }
+
+/* Blindspot: same crop on both screens, so the captions line up */
+.case-section__body .part__fig--screen img { width: 100%; aspect-ratio: 1920 / 1026; object-fit: cover; object-position: top; }
