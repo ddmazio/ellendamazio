@@ -1124,3 +1124,18 @@ html { scroll-padding-top: calc(var(--masthead-h, 64px) + 14px); }
 
 /* Blindspot: same crop on both screens, so the captions line up */
 .case-section__body .part__fig--screen img { width: 100%; aspect-ratio: 1920 / 1026; object-fit: cover; object-position: top; }
+
+/* FLUID.ai: prototype, watch screens, six lamps, five storyboard scenes */
+.fluid-proto { display: block; width: 100%; height: 760px; border: 0; }
+.case-section__body .watches { grid-column: 1 / -1; row-gap: 28px; }
+.watches figure > div { display: flex; justify-content: center; padding: 28px 16px; background: var(--placeholder); }
+.case-section__body .watches img { display: block; width: 100%; max-width: 198px; height: auto; }
+.part__trio--rows { row-gap: 28px; }
+.case-section__body .part__trio--rows img { height: auto; }
+.case-section__body .part__trio--rows figcaption strong { display: inline; }
+@media (min-width: 900px) { .part__story--five { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 899px) {
+  .fluid-proto { height: 780px; }
+  .watches figure > div { padding: 16px 10px; }
+  .part__trio--rows { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+}

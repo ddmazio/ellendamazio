@@ -681,4 +681,10 @@
     window.addEventListener("mousedown", () => { sq.classList.add("is-down"); nextInk(); });
     window.addEventListener("mouseup", () => sq.classList.remove("is-down"));
   }
+
+  // FLUID.ai: the embedded prototype tells the page how tall it is
+  const proto = document.querySelector("[data-fluid-proto]");
+  if (proto) window.addEventListener("message", (e) => {
+    if (e.source === proto.contentWindow && e.data && e.data.fluidHeight > 0) proto.style.height = Math.ceil(e.data.fluidHeight) + "px";
+  });
 })();

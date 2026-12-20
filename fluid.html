@@ -73,6 +73,9 @@
 <li><a href="#research">Research</a></li>
 <li><a href="#process">Process</a></li>
 <li><a href="#solution">Solution</a></li>
+<li><a href="#watch">The watch</a></li>
+<li><a href="#flow">User flow</a></li>
+<li><a href="#edge">Edge cases</a></li>
 <li><a href="#learned">What I&#8217;d do differently</a></li>
 </ol>
 </nav>
@@ -80,15 +83,15 @@
 </aside>
 <main id="main">
 <header class="case-head">
-<p class="tagline"><span aria-hidden="true" class="marker marker--interaction"></span>Speculative design / UX, 2025/26</p>
+<p class="tagline"><span aria-hidden="true" class="marker marker--interaction"></span>UX design / Speculative design, 2025/26</p>
 <h1 class="case-title">Less guessing, more caring.</h1>
 </header>
-<figure class="case-hero"><img alt="FLUID.ai logo over an orange, liquid shape in motion" src="projects/fluid/fluid-cover2.gif"/></figure>
+<figure class="case-hero"><video aria-label="Close-up of the caregiver’s watch showing João is steady, with the lamp out of focus behind it. The drop on the watch and the lava move together" autoplay="" loop="" muted="" playsinline="" poster="projects/fluid/fluid-header-poster.jpg" preload="metadata" src="projects/fluid/fluid-header.mp4"></video></figure>
 <dl class="ficha">
 <div class="ficha__item ficha__item--timeline"><dt>Timeline</dt><dd><span>2025/2026</span></dd></div>
 <div class="ficha__item ficha__item--role"><dt>Role</dt><dd><span>Interaction Designer</span></dd></div>
 <div class="ficha__item ficha__item--team"><dt>Team</dt><dd><span>Just me!</span></dd></div>
-<div class="ficha__item ficha__item--built"><dt>Built with</dt><dd><span>Figma</span><span>Grok</span><span>Gemini</span></dd></div>
+<div class="ficha__item ficha__item--built"><dt>Built with</dt><dd><span>Figma</span><span>Grok</span><span>Gemini</span><span>Claude</span></dd></div>
 <div class="ficha__item ficha__item--context"><dt>Context</dt><dd><span>Developed at the Faculty of Fine Arts, University of Lisbon</span></dd></div>
 </dl>
 <section aria-labelledby="overview-label" class="part case-section__body" id="overview">
@@ -114,60 +117,61 @@
 <figure class="part__fig part__fig--trim"><img alt="FLUID.ai ambient lamp: orange state, anxiety detected" loading="lazy" src="projects/fluid/lamp.png"/><figcaption><strong>The lamp</strong>Concept image, generated with AI.</figcaption></figure>
 <figure class="part__fig part__fig--trim"><img alt="Caregiver checking the FLUID watch: orange alert state" loading="lazy" src="projects/fluid/relogio2.png"/><figcaption><strong>The caregiver’s watch</strong>Concept image, generated with AI.</figcaption></figure>
 <div class="part__text part__text--right"><p>Three principles guided everything after that: mediation, not replacement; non-intrusiveness; and designing for vulnerability.</p></div>
-<figure class="part__fig part__fig--full"><div class="part__board"><img alt="Wireflow decision tree: sensing, emotion classification, multimodal output, and the trend check that triggers escalation" loading="lazy" src="projects/fluid/wireflow.svg"/></div><figcaption><strong>Wireflow</strong>From sensing to the check that decides whether to escalate.</figcaption></figure>
-<figure class="part__fig part__fig--full"><div class="part__board"><img alt="Dual-path user flow: patient and caregiver swimlanes showing how their experiences interlock across one emotional episode" loading="lazy" src="projects/fluid/user-flow.svg"/></div><figcaption><strong>User flow</strong>The patient and the caregiver through the same episode.</figcaption></figure>
 </section>
 <section aria-labelledby="solution-label" class="part case-section__body" id="solution">
 <div class="part__head"><p class="part__label mark mark--violet">Solution</p><h2 class="part__title" id="solution-label">The system knows its limits</h2></div>
-<div class="part__text"><p>The lamp itself reads the room, picking up stress, skin temperature, posture, movement, and facial expressions.</p><p>The system then responds through four channels: light on the lamp, vibration on the watch, the watch screen (which mirrors the lamp’s color and shows a weekly pattern chart), and sound, with calming music and voice guidance for the patient.</p></div>
+<div class="part__text"><p>The lamp itself reads the room, picking up stress, skin temperature, posture, movement, and facial expressions.</p><p>The system then responds through four channels: light on the lamp, vibration on the watch, the watch screen (which mirrors the lamp’s color and shows the week), and sound, with calming music and voice guidance for the patient.</p></div>
+<figure class="part__fig part__fig--full"><iframe class="fluid-proto" data-fluid-proto="" loading="lazy" src="projects/fluid/prototype/index.html" title="Interactive prototype: João’s lamp and his mother’s watch, side by side, through one episode"></iframe><figcaption><strong>Try it: you’re the caregiver</strong>João is in his room and his mother is in the garden. Tap the watch, or pick an emotion. Lamp and room: concept image, generated with AI.</figcaption></figure>
 <figure class="part__fig part__fig--full"><div class="part__board"><img alt="System overview: the patient, FLUID.ai, and caregivers, with sensing and feedback loops and a socialization loop from the caregiver back to the patient" loading="lazy" src="projects/fluid/multimodal.svg"/></div><figcaption><strong>System overview</strong>How the patient, FLUID.ai, and the caregiver affect each other.</figcaption></figure>
-<div class="part__text part__text--right"><p>The colors come from Plutchik’s Wheel of Emotion and Eva Heller’s psychology of color: white is neutral, gold is joy, blue is sadness, orange is anxiety, yellow is improving, and red is distress.</p></div>
-<div class="part__trio"><figure class="part__fig"><img alt="FLUID.ai lamp in white: neutral, calm" loading="lazy" src="projects/fluid/branco.png"/><figcaption><strong>White</strong>Neutral.</figcaption></figure><figure class="part__fig"><img alt="FLUID.ai lamp in orange: anxiety detected" loading="lazy" src="projects/fluid/laranka.png"/><figcaption><strong>Orange</strong>Anxiety.</figcaption></figure><figure class="part__fig"><img alt="FLUID.ai lamp in red: distress detected" loading="lazy" src="projects/fluid/vermelho.png"/><figcaption><strong>Red</strong>Distress.</figcaption></figure></div>
-<div class="part__row"><figure class="part__fig"><img alt="Escalation decision tree: Detect, then Self-regulate, then Alert caregiver, then Emergency services, with human agency preserved at every step" loading="lazy" src="projects/fluid/escalation-tree.svg"/><figcaption><strong>Escalation</strong>Each step only happens if the one before it fails.</figcaption></figure><div class="part__side"><div class="part__text"><p>First, it tries to help the patient self-regulate with sound and color; if that doesn’t work, it alerts the caregiver; and if the caregiver can’t resolve the situation, it contacts emergency services.</p></div><figure class="part__fig"><img alt="Multimodal diagram: FLUID.ai at the center, connected to four channels: GUI on the watch, haptic vibration, light on the lamp, and sound" loading="lazy" src="projects/fluid/system-loop.svg"/><figcaption><strong>Four channels</strong>The screen, the vibration, the light, and the sound.</figcaption></figure></div></div>
-<div class="part__story">
-<figure>
-<img loading="lazy" alt="The patient reading calmly in his room, lamp glowing white" src="projects/fluid/story/story-01.jpg"/>
-<figcaption>Evening, calm. Baseline state: white, steady light.</figcaption>
-</figure>
+<div class="part__text part__text--right"><p>The colors come from Plutchik’s Wheel of Emotion and Eva Heller’s psychology of color, and the watch always shows the same color as the lamp.</p></div>
+<div class="part__trio part__trio--rows"><figure class="part__fig"><img alt="FLUID.ai lamp in white: neutral" height="950" loading="lazy" src="projects/fluid/states/neutral.jpg" width="760"/><figcaption><strong>White:</strong> neutral, two columns rise and fall</figcaption></figure><figure class="part__fig"><img alt="FLUID.ai lamp in gold: joy" height="950" loading="lazy" src="projects/fluid/states/joy.jpg" width="760"/><figcaption><strong>Gold:</strong> joy, the columns rise higher and the watch doesn’t vibrate</figcaption></figure><figure class="part__fig"><img alt="FLUID.ai lamp in blue: sadness" height="950" loading="lazy" src="projects/fluid/states/sadness.jpg" width="760"/><figcaption><strong>Blue:</strong> sadness, the columns sink and the watch gives one soft pulse</figcaption></figure><figure class="part__fig"><img alt="FLUID.ai lamp in orange: anxiety" height="950" loading="lazy" src="projects/fluid/states/anxiety.jpg" width="760"/><figcaption><strong>Orange:</strong> anxiety, one drop grows and shrinks at a breathing pace</figcaption></figure><figure class="part__fig"><img alt="FLUID.ai lamp in red: distress" height="950" loading="lazy" src="projects/fluid/states/distress.jpg" width="760"/><figcaption><strong>Red:</strong> distress, the sound stops and the watch vibrates until someone answers</figcaption></figure><figure class="part__fig"><img alt="FLUID.ai lamp in yellow: improving" height="950" loading="lazy" src="projects/fluid/states/improving.jpg" width="760"/><figcaption><strong>Yellow:</strong> improving, on the way back to white</figcaption></figure></div>
+<div class="part__text part__text--right"><p>First, the lamp tries to help the patient self-regulate with sound and color. If that doesn’t work, the watch alerts the caregiver. If nobody answers, it calls a backup person chosen at setup, and emergency services come last.</p></div>
+<div class="part__story part__story--five">
 <figure>
 <img loading="lazy" alt="The patient sitting quietly, mood beginning to shift" src="projects/fluid/story/story-02.jpg"/>
 <figcaption>Something shifts in his mood, subtle enough that only close, sustained attention would catch it.</figcaption>
 </figure>
 <figure>
-<img loading="lazy" alt="The patient looking anxious, lamp turning orange" src="projects/fluid/story/story-03.jpg"/>
-<figcaption>FLUID.ai detects the change. The lamp turns orange: anxiety.</figcaption>
-</figure>
-<figure>
 <img loading="lazy" alt="Close-up of the lamp glowing orange" src="projects/fluid/story/story-04.jpg"/>
-<figcaption>The signal, made visible.</figcaption>
-</figure>
-<figure>
-<img loading="lazy" alt="The patient doing breathing exercises, lamp orange with a soundwave ripple" src="projects/fluid/story/story-06.jpg"/>
-<figcaption>Self-regulation comes first: calming sound and light guide his breathing.</figcaption>
+<figcaption>The lamp turns orange, and tries to calm him first.</figcaption>
 </figure>
 <figure>
 <img loading="lazy" alt="The caregiver in the garden, checking her watch as it mirrors the shift" src="projects/fluid/story/story-05.jpg"/>
-<figcaption>Her watch mirrors the shift, quietly. No action needed yet.</figcaption>
+<figcaption>In the garden, her watch shows the same orange.</figcaption>
 </figure>
 <figure>
-<img loading="lazy" alt="The caregiver checking in, standing beside the patient as the lamp eases back to white" src="projects/fluid/story/story-07.jpg"/>
-<figcaption>The caregiver checks in. The lamp is already easing back toward white.</figcaption>
+<img loading="lazy" alt="The caregiver smiling through the window at the patient, with the lamp glowing yellow" src="projects/fluid/story/story-08.jpg"/>
+<figcaption>Yellow: it’s passing, and she’s already close.</figcaption>
 </figure>
 <figure>
-<img loading="lazy" alt="The caregiver smiling through the window at the patient, now calm, with the lamp warm and steady" src="projects/fluid/story/story-08.jpg"/>
-<figcaption>Resolved. Together again, without either of them needing to explain what happened.</figcaption>
+<img loading="lazy" alt="The caregiver beside the patient, with the lamp back to white" src="projects/fluid/story/story-07.jpg"/>
+<figcaption>White again, without either of them needing to explain what happened.</figcaption>
 </figure>
 </div>
 <p class="part__note">Storyboard of one episode. Concept images, generated with AI.</p>
-<figure class="project-stage part__fig part__fig--full"><div class="project-stage__frame" style="--stage-bg:#0B0C0D"><video aria-label="The FLUID.ai watch: notification, red distress alert, weekly pattern chart, and resolved state" autoplay="" loop="" muted="" playsinline="" poster="projects/fluid/watch-demo-poster.jpg" preload="metadata" src="projects/fluid/watch-demo.mp4"></video></div><figcaption><strong>The FLUID.ai watch</strong>Notification, red distress alert, weekly pattern chart, and resolved state.</figcaption></figure>
+</section>
+<section aria-labelledby="watch-label" class="part case-section__body" id="watch">
+<div class="part__head"><p class="part__label mark mark--violet">The watch</p><h2 class="part__title" id="watch-label">It guesses, and she can disagree</h2></div>
+<div class="part__text"><p>The biggest fear in the interviews was the system mistaking one emotion for another. So the watch never states an emotion: it says “maybe,” how sure it is, and why.</p><p>If it’s wrong, she corrects it. The lamp changes color right away, and the next guess gets closer to how he, not people in general, shows what he feels.</p></div>
+<div class="orbs watches"><figure><div><img alt="Watch screen: maybe sadness, fairly sure, with the options On my way and Not this" height="605" loading="lazy" src="projects/fluid/watch/sad.png" width="495"/></div><figcaption><strong>Maybe sadness</strong>A guess, with how sure it is.</figcaption></figure><figure><div><img alt="Watch screen: why I think so: breathing, shoulders, and a face it can’t see well" height="605" loading="lazy" src="projects/fluid/watch/why.png" width="495"/></div><figcaption><strong>Why</strong>The signs it read, and the one it couldn’t.</figcaption></figure><figure><div><img alt="Watch screen: he can see you’re coming, your drop is in his lamp" height="605" loading="lazy" src="projects/fluid/watch/coming.png" width="495"/></div><figcaption><strong>On my way</strong>He sees a white drop arrive in his lamp.</figcaption></figure><figure><div><img alt="Watch screen: what is it? Hunger, pain, overload, sadness, or I don’t know yet" height="605" loading="lazy" src="projects/fluid/watch/what.png" width="495"/></div><figcaption><strong>Not this</strong>The four doubts that came up in the interviews.</figcaption></figure><figure><div><img alt="Watch screen: got it, hunger. The lamp is white again" height="605" loading="lazy" src="projects/fluid/watch/learned.png" width="495"/></div><figcaption><strong>It learns</strong>The wrong color leaves the lamp.</figcaption></figure><figure><div><img alt="Watch screen: João needs you now, with I’m here, Call Rita and Call 112" height="605" loading="lazy" src="projects/fluid/watch/urgent.png" width="495"/></div><figcaption><strong>Distress</strong>Big targets, and someone else to call.</figcaption></figure><figure><div><img alt="Watch screen: settling down, it lasted 12 minutes" height="605" loading="lazy" src="projects/fluid/watch/settle.png" width="495"/></div><figcaption><strong>Improving</strong>It tells her when it’s over, too.</figcaption></figure><figure><div><img alt="Watch screen: hard before dinner, happy on Sunday, with one colored dot per episode" height="605" loading="lazy" src="projects/fluid/watch/week.png" width="495"/></div><figcaption><strong>The week</strong>A sentence first, then the chart.</figcaption></figure></div>
+</section>
+<section aria-labelledby="flow-label" class="part case-section__body" id="flow">
+<div class="part__head"><p class="part__label mark mark--violet">User flow</p><h2 class="part__title" id="flow-label">One episode, and every way it can go</h2></div>
+<div class="part__text"><p>The top row is what the patient sees in his room, and below it is what the caregiver sees at the same moment. When the lamp is enough, nobody has to be called.</p></div>
+<figure class="part__fig part__fig--full"><div class="part__board"><img alt="Wireflow. The lamp and the watch go from neutral to anxiety, the caregiver answers, and it settles. Two branches: she corrects the guess, or nobody answers and a backup person is called" height="2222" loading="lazy" src="projects/fluid/flow.webp" width="2600"/></div><figcaption><strong>Wireflow</strong>The main path, a wrong guess, and an alert nobody answers.</figcaption></figure>
+</section>
+<section aria-labelledby="edge-label" class="part case-section__body" id="edge">
+<div class="part__head"><p class="part__label mark mark--violet">Edge cases</p><h2 class="part__title" id="edge-label">No certainty, no color</h2></div>
+<div class="part__text"><p>A wrong color is worse than no color. When the system can’t read him well, it says so and asks for a pair of eyes, and the lamp stays as it was.</p></div>
+<div class="orbs watches"><figure><div><img alt="Watch screen: not sure what this is. Something changed, can you look?" height="605" loading="lazy" src="projects/fluid/watch/unsure.png" width="495"/></div><figcaption><strong>It isn’t sure</strong>It asks her to look instead of picking an emotion.</figcaption></figure><figure><div><img alt="Watch screen: is someone with João? I’m reading more than one person" height="605" loading="lazy" src="projects/fluid/watch/visitor.png" width="495"/></div><figcaption><strong>Someone else is in the room</strong>It asks before reading the wrong person.</figcaption></figure><figure><div><img alt="Watch screen: I can’t see João. The lamp lost power at 4:32 pm" height="605" loading="lazy" src="projects/fluid/watch/lost.png" width="495"/></div><figcaption><strong>The lamp loses power</strong>It never shows “steady” by default.</figcaption></figure><figure><div><img alt="Watch screen: Rita is on her way, 5 minutes from João" height="605" loading="lazy" src="projects/fluid/watch/rita.png" width="495"/></div><figcaption><strong>Nobody answers</strong>She knows who is going, and how far they are.</figcaption></figure></div>
 </section>
 <section aria-labelledby="learned-label" class="part case-section__body" id="learned">
 <div class="part__head"><p class="part__label mark mark--violet">What I’d do differently</p><h2 class="part__title" id="learned-label">Designing for vulnerability is an ethical act</h2></div>
 <div class="part__text"><p>FLUID.ai taught me that even how long the system waits before alerting someone carries weight. Two problems remain open: how consent works when the person being monitored can’t agree to it, and what happens when false alerts teach the caregiver to ignore the system.</p><p>Next time, I’d test the colors and movement with non-verbal autistic people and their caregivers, in real conditions.</p></div>
 </section>
 <nav aria-label="Project navigation" class="pager">
-<a class="pager__prev" href="ting.html">← Previous: Ting</a>
-<a class="pager__next" href="blindspot.html">Next: Blindspot →</a>
+<a class="pager__prev" href="alice.html">← Previous: Alice in Wonderland</a>
+<a class="pager__next" href="pabul.html">Next: Pabul →</a>
 </nav>
 </main>
 </div>
