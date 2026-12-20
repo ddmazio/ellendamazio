@@ -174,22 +174,6 @@
     }, { passive: true });
   }
 
-  /* ---------- Fun: two columns, each scrolls on its own (CSS does it; ref. olguinha.org) ---------- */
-  const mirror = document.querySelector("[data-mirror]");
-  if (mirror) {
-    // The columns fill the screen from where they start down to the bottom edge
-    const fit = () => document.documentElement.style.setProperty("--mirror-top", (mirror.getBoundingClientRect().top + scrollY) + "px");
-    fit(); addEventListener("resize", fit); document.fonts && document.fonts.ready.then(fit);
-    // Mobile: tap an image to show its description
-    mirror.querySelectorAll(".fun-item").forEach((item) => {
-      item.addEventListener("click", (e) => {
-        if (!mobile.matches || e.target.closest("a")) return;
-        const open = item.classList.toggle("is-open");
-        item.setAttribute("aria-expanded", String(open));
-      });
-    });
-  }
-
   /* ---------- Case index: highlight the current section ---------- */
   const indexLinks = [...document.querySelectorAll(".case-index a")];
   if (indexLinks.length) {
@@ -521,6 +505,129 @@
       v.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
     });
     syncPlay();
+  }
+
+  /* ---------- Fun: every photo and video opens large (20/dec/2026) ---------- */
+  const sheetMedia = [...document.querySelectorAll(".sheet__item [data-full]")];
+  if (sheetMedia.length) {
+    const dlg = document.createElement("dialog");
+    dlg.className = "player viewer";
+    dlg.setAttribute("aria-label", "Image viewer");
+    dlg.innerHTML =
+      '<button class="player__close" type="button" aria-label="Close">&times;</button>' +
+      '<div class="viewer__frame"><img alt=""><video muted loop playsinline controls hidden></video></div>' +
+      '<div class="viewer__bar">' +
+        '<div aria-live="polite"><p class="viewer__title"></p><p class="viewer__text"></p></div>' +
+        '<div class="player__nav">' +
+          '<button class="viewer__prev" type="button" aria-label="Previous">&larr;</button>' +
+          '<span class="viewer__count"></span>' +
+          '<button class="viewer__next" type="button" aria-label="Next">&rarr;</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(dlg);
+    const $ = (s) => dlg.querySelector(s);
+    const frame = $(".viewer__frame"), img = $("img"), vid = $("video");
+    let idx = 0, zoomW = 0;
+
+    // Where the photo really sits inside the frame (object-fit: contain)
+    const fit = () => {
+      const r = img.getBoundingClientRect(), k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+      const w = img.naturalWidth * k, h = img.naturalHeight * k;
+      return { w, h, x: r.left + (r.width - w) / 2, y: r.top + (r.height - h) / 2 };
+    };
+    const unzoom = () => { dlg.classList.remove("is-zoomed"); img.style.width = ""; };
+    const measure = () => {
+      unzoom();
+      const ready = !img.hidden && img.naturalWidth > 0 && img.dataset.big === "1";
+      const w = ready ? fit().w : 0;
+      zoomW = Math.min(img.naturalWidth, w * 3);
+      dlg.classList.toggle("can-zoom", ready && zoomW > w * 1.15);
+    };
+    const pan = (px, py) => {
+      frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) * px;
+      frame.scrollTop = (frame.scrollHeight - frame.clientHeight) * py;
+    };
+    const stopVideo = () => { vid.pause(); vid.removeAttribute("src"); vid.load(); };
+
+    const show = (i) => {
+      idx = (i + sheetMedia.length) % sheetMedia.length;
+      const m = sheetMedia[idx], isVideo = m.tagName === "VIDEO";
+      unzoom();
+      dlg.classList.remove("can-zoom");
+      stopVideo();
+      img.hidden = isVideo; vid.hidden = !isVideo;
+      img.dataset.big = "0";
+      if (isVideo) {
+        vid.poster = m.poster; vid.src = m.dataset.full;
+        vid.setAttribute("aria-label", m.getAttribute("aria-label") || "");
+        if (!reduce) vid.play().catch(() => {});
+      } else {
+        img.alt = m.alt; img.src = m.currentSrc || m.src; // the small copy first, then the original
+        const big = new Image();
+        big.onload = () => {
+          if (sheetMedia[idx] !== m) return;
+          img.onload = () => { img.onload = null; if (sheetMedia[idx] === m) { img.dataset.big = "1"; measure(); } };
+          img.src = big.src;
+        };
+        big.src = m.dataset.full;
+      }
+      $(".viewer__title").textContent = m.closest(".sheet__group").querySelector(".sheet__title").textContent;
+      $(".viewer__text").replaceChildren(...[...m.closest("figure").querySelector("figcaption").childNodes].map((n) => n.cloneNode(true)));
+      $(".viewer__count").textContent = (idx + 1) + " / " + sheetMedia.length;
+    };
+
+    let swiped = false, sx = null, sy = 0;
+    dlg.addEventListener("click", (e) => {
+      if (swiped) { swiped = false; return; }
+      if (e.target.closest(".player__close")) return dlg.close();
+      if (e.target.closest(".viewer__bar, video")) return;
+      if (dlg.classList.contains("is-zoomed")) return measure();
+      if (e.target === img && img.naturalWidth) {
+        const f = fit(), px = (e.clientX - f.x) / f.w, py = (e.clientY - f.y) / f.h;
+        if (px >= 0 && px <= 1 && py >= 0 && py <= 1) {
+          if (dlg.classList.contains("can-zoom")) { dlg.classList.add("is-zoomed"); img.style.width = zoomW + "px"; pan(px, py); }
+          return;
+        }
+      }
+      dlg.close();
+    });
+    frame.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || !dlg.classList.contains("is-zoomed")) return;
+      const r = frame.getBoundingClientRect();
+      pan((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    });
+    // Phones: swipe sideways to change photo
+    frame.addEventListener("touchstart", (e) => {
+      swiped = false;
+      sx = e.touches.length === 1 && !dlg.classList.contains("is-zoomed") ? e.touches[0].clientX : null;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    frame.addEventListener("touchend", (e) => {
+      if (sx === null || (window.visualViewport && visualViewport.scale > 1.05)) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { swiped = true; setTimeout(() => { swiped = false; }, 400); show(idx + (dx < 0 ? 1 : -1)); }
+    });
+    dlg.addEventListener("keydown", (e) => {
+      if (e.target === vid) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); show(idx + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(idx - 1); }
+    });
+    $(".viewer__prev").addEventListener("click", () => show(idx - 1));
+    $(".viewer__next").addEventListener("click", () => show(idx + 1));
+    dlg.addEventListener("close", () => { unzoom(); stopVideo(); });
+    addEventListener("resize", () => { if (dlg.open) measure(); });
+
+    sheetMedia.forEach((m, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "sheet__open";
+      b.setAttribute("aria-label", "Open larger: " + (m.alt || m.getAttribute("aria-label")));
+      m.controls = false; // reduced motion adds controls, but here the click opens the viewer
+      m.replaceWith(b);
+      b.appendChild(m);
+      b.addEventListener("click", () => { dlg.showModal(); show(i); });
+    });
+    if (!reduce) sheetMedia.forEach((m) => { if (m.tagName === "VIDEO") m.play().catch(() => {}); });
   }
 
   /* ---------- Square cursor (mouse only) ---------- */

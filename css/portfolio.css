@@ -737,7 +737,7 @@ body.home {
   --fs-name: 25px;   /* project names (13/dec/2026) */
 }
 body.home .row__name { font-size: var(--fs-name); line-height: 1.1; }
-body.home .footer { font-size: 12px; }
+body:is(.home, .fun-page) .footer { font-size: 12px; }
 body.home .tag { font-size: 11px; padding: 1px 5px; }
 body.home .filter__pill { padding: 6px 11px; }
 @media (min-width: 900px) {
@@ -793,38 +793,58 @@ body.home .page { padding-top: 0; }
 @keyframes trail-fade { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
 @media (hover: none), (pointer: coarse) { .cursor-trail { display: none; } }
 
-/* =========================================================
-   Fun as two columns that scroll in opposite directions
-   (13/dec/2026, reference olguinha.org/archive.html).
-   Same masthead as the home. Each column scrolls on its own, like the reference.
-   Below 900 px: one column.
-   ========================================================= */
+/* Fun as a contact sheet (20/dec/2026): one group per thing, every photo at the same height.
+   Groups flow side by side and wrap. Below 900 px each strip scrolls sideways. */
 body.fun-page .page { padding-top: 0; }
-.fun-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-bottom: 28px; }
+.fun-head { padding-bottom: 28px; }
 .fun-head__title { font-family: var(--font-serif); font-size: 25px; line-height: 1.1; }
-.mirror { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
-.mirror__track { display: flex; flex-direction: column; gap: 40px; }
-.mirror .fun-item { margin: 0; break-inside: auto; }
-.mirror .fun-item__label { display: flex; align-items: baseline; gap: 8px; font-size: 12px; margin-bottom: 8px; }
-.mirror .fun-item__label .n { font-family: var(--font-mono); font-size: var(--fs-mono); line-height: 1; color: var(--ink); }
-@media (min-width: 900px) {
-  .mirror .fun-item__desc { display: block; position: static; margin-top: 6px; font-size: 12px; color: var(--ink-2); }
-  .mirror .fun-item__desc a { text-decoration: underline; text-underline-offset: 3px; }
-  /* Each column scrolls on its own: the wheel moves only the column under the mouse.
-     Both start at the top. At the end of a column the page keeps scrolling to the footer. */
-  .mirror { height: calc(100vh - var(--mirror-top, 0px)); min-height: 360px; align-items: stretch; } /* fills the screen below the header (JS sets --mirror-top) */
-  .mirror__col { height: 100%; overflow-y: auto; scrollbar-width: none; }
-  .mirror__col::-webkit-scrollbar { display: none; }
-  .mirror__track { padding-bottom: 28px; }
-}
+.sheet { --sheet-h: 230px; display: flex; flex-wrap: wrap; gap: 48px 40px; }
+.sheet__group { min-width: 0; }
+.sheet__group--film { max-width: 860px; } /* two rows of three */
+.sheet__title { width: fit-content; margin: 0 0 8px; font-size: 12px; line-height: 18px; font-weight: 500; }
+.sheet__strip { display: flex; flex-wrap: wrap; gap: 24px 8px; }
+.sheet__item { flex: none; width: calc(var(--sheet-h) * var(--r)); margin: 0; }
+.sheet__open { display: block; width: 100%; }
+.sheet__open:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.sheet__item :is(img, video) { display: block; width: 100%; height: var(--sheet-h); object-fit: cover; background: var(--placeholder); }
+.sheet__item figcaption { margin-top: 6px; font-size: 12px; line-height: 17px; color: var(--ink-2); }
+.sheet__item a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 899px) {
-  .fun-head { flex-direction: column; gap: 12px; padding-bottom: 24px; }
-  .fun-head__title { text-align: left; font-size: 22px; }
-  .mirror { display: flex; flex-direction: column; gap: 32px; }
-  .mirror__col, .mirror__track { display: contents; }
+  .fun-head { padding-bottom: 24px; }
+  .fun-head__title { font-size: 22px; }
+  .sheet { flex-direction: column; flex-wrap: nowrap; gap: 36px; }
+  .sheet__title { font-size: 14px; line-height: 20px; }
+  .sheet__strip { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scroll-padding: 20px; scrollbar-width: none; }
+  .sheet__strip::-webkit-scrollbar { display: none; }
 }
-.mirror .fun-item__media { background: none; }
-.mirror .fun-item__media img, .mirror .fun-item__media video { background: var(--placeholder); }
+
+/* Fun viewer (20/dec/2026): any photo or video opens large, on the same dark player as Ting.
+   A second click on a photo zooms in, and moving the mouse (or a finger) pans it. */
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer { height: 100dvh; }
+.viewer[open] { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+.viewer__frame { flex: 1; min-height: 0; margin: 56px 72px 0; overflow: hidden; }
+.viewer__frame :is(img, video) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.viewer__frame video { width: auto; max-width: 100%; margin: 0 auto; }
+.viewer__frame [hidden] { display: none; }
+.viewer.is-zoomed .viewer__frame { overflow: auto; margin: 0; display: flex; scrollbar-width: none; }
+.viewer.is-zoomed .viewer__frame::-webkit-scrollbar { display: none; }
+.viewer.is-zoomed .viewer__frame img { flex: none; margin: auto; height: auto; max-width: none; max-height: none; }
+html .viewer.can-zoom .viewer__frame img { cursor: zoom-in !important; }
+html .viewer.is-zoomed .viewer__frame img { cursor: zoom-out !important; }
+.viewer__bar { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding: 16px 28px 20px; font-size: var(--fs-small); line-height: 20px; }
+.viewer__title { font-weight: 500; }
+.viewer__text { color: #BDBDBD; }
+.viewer__text a { text-decoration: underline; text-underline-offset: 3px; }
+.viewer .player__nav { font-variant-numeric: tabular-nums; }
+.viewer .player__nav button { min-width: 44px; min-height: 44px; }
+.viewer .player__close { top: 6px; right: 14px; min-width: 44px; min-height: 44px; z-index: 1; }
+.viewer.is-zoomed .player__close { background: rgba(8, 8, 10, .7); }
+@media (max-width: 899px) {
+  .viewer__frame { margin: 56px 0 0; }
+  .viewer__bar { padding: 14px 20px 16px; gap: 12px; }
+  .viewer .player__nav { gap: 4px; }
+}
 
 /* About uses the home masthead (13/dec/2026) */
 body.about-page .page { padding-top: 0; }
@@ -872,11 +892,6 @@ html { scroll-padding-top: calc(var(--masthead-h, 64px) + 14px); }
   body.case .back-top { margin-top: auto; align-self: flex-start; }
 }
 
-/* Fun without footer (14/dec/2026): the page fits the screen, only the columns scroll */
-@media (min-width: 900px) {
-  body.fun-page .page { padding-bottom: 0; }
-}
-
 /* Pager (14/dec/2026): "← Previous: [project]" on the left mirrors "Next: [project] →" on the right */
 .pager__next { text-align: right; }
 @media (max-width: 899px) {
@@ -889,11 +904,13 @@ html { scroll-padding-top: calc(var(--masthead-h, 64px) + 14px); }
 
 /* =========================================================
    Riso highlight (18/dec/2026): a block of ink behind a label,
-   always with --ink text on top. One ink per page.
+   always with --ink text on top. One ink per project page; Fun and About mix them.
    ========================================================= */
 .mark { width: fit-content; padding: 0 4px; color: var(--ink); }
 .mark--pink { background: var(--ink-pink); }
 .mark--orange { background: var(--ink-orange); }
+.mark--yellow { background: var(--ink-yellow); }
+.mark--sunflower { background: var(--ink-sunflower); }
 .mark--red { background: var(--ink-red); }
 .mark--violet { background: var(--ink-violet); }
 
@@ -929,15 +946,6 @@ html { scroll-padding-top: calc(var(--masthead-h, 64px) + 14px); }
   .row__link:hover .row__year { background: var(--mark); box-shadow: -4px 0 0 var(--mark), 4px 0 0 var(--mark); }
 }
 
-/* Fun: the item title takes pink on hover or keyboard focus (18/dec/2026) */
-@media (min-width: 900px) {
-  .mirror__col { margin: 0 -4px; padding: 0 4px; }   /* room for the block, the column clips its sides */
-  .mirror .fun-item__label { width: fit-content; }
-  .fun-item:focus-visible .fun-item__label { background: var(--ink-pink); box-shadow: -4px 0 0 var(--ink-pink), 4px 0 0 var(--ink-pink); }
-}
-@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
-  .fun-item:hover .fun-item__label { background: var(--ink-pink); box-shadow: -4px 0 0 var(--ink-pink), 4px 0 0 var(--ink-pink); }
-}
 
 /* =========================================================
    Case in two columns (18/dec/2026, Ting first): title on the left,
