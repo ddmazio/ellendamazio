@@ -13,7 +13,6 @@
   --ink-nav: #555555;    /* inactive menu items */
   --line: #ECECEC;
   --outline: #D4D4D4;    /* filter pills */
-  --night: #08080A;      /* intro background */
   --placeholder: #EFEFEF;
 
   /* Riso inks: shapes and blocks only, never text on light backgrounds */
@@ -607,13 +606,6 @@ ul, ol { margin: 0; padding: 0; }
   .fun-item__desc span { background: var(--ink-pink); color: var(--ink); font-size: var(--fs-small); padding: 6px 10px; }
   .fun-item.is-open .fun-item__desc { display: flex; }
 }
-
-/* ---------- Intro wall (home, first visit) ---------- */
-#wall { position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100vh; background: var(--night); }
-html.no-intro #wall { display: none; }
-html.intro-on, html.intro-on body { overflow: hidden; }
-html.intro-on .page { opacity: 0; transform: translateY(12px); }
-body.ready .page { opacity: 1; transform: none; transition: opacity .8s ease .1s, transform .8s ease .1s; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
