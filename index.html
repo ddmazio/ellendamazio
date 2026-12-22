@@ -3,58 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Runs synchronously, before anything paints, so a repeat visit
-       this session never flashes the preloader. -->
   <script>
+    // Intro only on the first visit (?intro forces it again, for testing)
     (function () {
-      try {
-        if (window.sessionStorage.getItem("ellendamazio-visited")) {
-          document.documentElement.classList.add("preload-skip");
-        }
-      } catch (err) { /* sessionStorage unavailable — preloader shows every time */ }
+      var seen = false; try { seen = localStorage.getItem("ed.introSeen") === "1"; } catch (e) {}
+      var force = /[?&]intro\b/.test(location.search);
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.documentElement.className = (seen && !force) || reduce ? "no-intro" : "intro-on";
     })();
   </script>
-
-
-  <!-- ============ PRIMARY SEO ============ -->
   <title>Ellen Damazio</title>
-  <meta name="title" content="Ellen Damazio — Multidisciplinary Product &amp; Interaction Designer">
-  <meta name="description" content="Ellen Damazio is a multidisciplinary designer crafting clear, engaging digital experiences — from interaction and editorial design to branding and motion. Explore selected work in UX, critical design, and visual storytelling.">
-  <meta name="keywords" content="Ellen Damazio, product designer, interaction designer, UX designer, portfolio, editorial design, branding, motion design, critical design, Brazil designer">
-  <meta name="author" content="Ellen Damazio">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="language" content="English">
-  <link rel="canonical" href="https://ellendamazio.com/">
-
-  <!-- ============ OPEN GRAPH / FACEBOOK ============ -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ellendamazio.com/">
-  <meta property="og:title" content="Ellen Damazio — Multidisciplinary Product &amp; Interaction Designer">
-  <meta property="og:description" content="Ellen Damazio is a multidisciplinary designer who moves between code, prototyping, editorial, and interaction design, chasing how an idea becomes something people can feel and connects them to what matters. Take a look below.">
-  <meta property="og:image" content="https://ellendamazio.com/img/profile.jpeg">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:site_name" content="Ellen Damazio">
-
-  <!-- ============ TWITTER / X ============ -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://ellendamazio.com/">
-  <meta name="twitter:title" content="Ellen Damazio — Multidisciplinary Product &amp; Interaction Designer">
-  <meta name="twitter:description" content="Ellen Damazio is a multidisciplinary designer who moves between code, prototyping, editorial, and interaction design, chasing how an idea becomes something people can feel and connects them to what matters. Take a look below.">
-  <meta name="twitter:image" content="https://ellendamazio.com/img/profile.jpeg">
-
-  <!-- ============ FAVICON ============ -->
-  <link rel="icon" type="image/svg+xml" href="img/logo-laranja1.svg">
-  <link rel="alternate icon" href="img/logo-laranja1.svg">
-
-  <!-- ============ PERFORMANCE ============ -->
-  <link rel="preload" href="fonts/Manrope-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="fonts/Manrope-Medium.ttf" as="font" type="font/ttf" crossorigin>
-
-  <link rel="stylesheet" href="css/portfolio.css">
-
-  <!-- ============ STRUCTURED DATA ============ -->
-  <script type="application/ld+json">
+  <meta content="Ellen Damazio, Multidisciplinary Product &amp; Interaction Designer" name="title"/>
+  <meta content="Ellen Damazio is a multidisciplinary designer crafting clear, engaging digital experiences, from interaction and editorial design to branding and motion. Explore selected work in UX, critical design, and visual storytelling." name="description"/>
+  <meta content="Ellen Damazio, product designer, interaction designer, UX designer, portfolio, editorial design, branding, motion design, critical design, Brazil designer" name="keywords"/>
+  <meta content="Ellen Damazio" name="author"/>
+  <meta content="index, follow, max-image-preview:large" name="robots"/>
+  <meta content="English" name="language"/>
+  <link href="https://ellendamazio.com/" rel="canonical"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://ellendamazio.com/" property="og:url"/>
+  <meta content="Ellen Damazio, Multidisciplinary Product &amp; Interaction Designer" property="og:title"/>
+  <meta content="Ellen Damazio is a multidisciplinary designer who moves between code, prototyping, editorial, and interaction design, chasing how an idea becomes something people can feel and connects them to what matters. Take a look below." property="og:description"/>
+  <meta content="https://ellendamazio.com/img/profile.jpeg" property="og:image"/>
+  <meta content="en_US" property="og:locale"/>
+  <meta content="Ellen Damazio" property="og:site_name"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="https://ellendamazio.com/" name="twitter:url"/>
+  <meta content="Ellen Damazio, Multidisciplinary Product &amp; Interaction Designer" name="twitter:title"/>
+  <meta content="Ellen Damazio is a multidisciplinary designer who moves between code, prototyping, editorial, and interaction design, chasing how an idea becomes something people can feel and connects them to what matters. Take a look below." name="twitter:description"/>
+  <meta content="https://ellendamazio.com/img/profile.jpeg" name="twitter:image"/>
+  <link href="img/favicon.svg" rel="icon" type="image/svg+xml"/>
+    <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -72,277 +51,178 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Ellen Damazio — Work",
+    "name": "Ellen Damazio, Work",
     "url": "https://ellendamazio.com/",
     "about": "A collection of interaction design, editorial design, branding, and motion design projects."
   }
   </script>
+  <link rel="preload" href="fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/portfolio.css">
 </head>
-<body>
-
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <img src="img/logo-laranja1.svg" alt="" class="preloader__logo">
-  </div>
-  <noscript><style>.preloader{display:none!important;}</style></noscript>
-
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- ============ HEADER ============ -->
-  <header class="site-header">
-    <a href="index.html" class="logo">Ellen Damazio</a>
-
-    <nav class="main-nav" aria-label="Primary">
-      <a href="index.html" class="nav-link is-active">Work</a>
-      <a href="fun.html" class="nav-link">Fun</a>
-      <a href="about.html" class="nav-link">About</a>
-    </nav>
-
-    <div class="header-links">
-      <div class="header-links__group">
-        <span class="header-links__label">Contact</span>
-        <a href="mailto:ellensdamazio@gmail.com" class="header-links__value">ellensdamazio@gmail.com</a>
-      </div>
-      <div class="header-links__group">
-        <a href="https://www.linkedin.com/in/ellendamazio" target="_blank" rel="noopener" class="header-links__label">LinkedIn</a>
-        <a href="img/cv_EllenDamazio.pdf" target="_blank" rel="noopener" class="header-links__value">CV</a>
-      </div>
-    </div>
-
-    <button type="button" class="logo-dot" aria-label="Toggle dark mode" aria-pressed="false">
-      <img src="img/logo-laranja4.svg" alt="" class="logo-dot__icon">
-    </button>
-
-    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-      <span class="nav-toggle__bar"></span>
-      <span class="nav-toggle__bar"></span>
-      <span class="nav-toggle__bar"></span>
-    </button>
-  </header>
-
-  <!-- ============ MOBILE NAV (tablet and below) ============ -->
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
-    <a href="index.html" class="mobile-nav__link is-active">Work</a>
-    <a href="fun.html" class="mobile-nav__link">Fun</a>
-    <a href="about.html" class="mobile-nav__link">About</a>
-  </nav>
-
-  <div class="nav-overlay" data-nav-overlay></div>
-
-  <main id="main">
-    <div class="layout index-layout">
-
-      <!-- ============ TOP INTRO ============ -->
-      <div class="index-top">
-        <div class="index-top__intro">
-          <p class="intro">
-            Ellen Damazio is a multidisciplinary designer who moves between code, prototyping, editorial, and interaction design, 
-            chasing how an idea becomes something people can feel and connects them to what matters. Take a look below.
-          </p>
-
-          <p class="intro intro--current">
-            <span class="status-dot" aria-hidden="true"></span>
-            Available for internships &amp; junior roles.
-          </p>
-        </div>
-      </div>
-
-      <!-- ============ INDEX / FILTER TOOLBAR ============ -->
-      <div class="index-toolbar">
-        <button type="button" class="index-toolbar__btn is-active" id="view-toggle" data-view="index">
-          <span class="view-toggle__icon view-toggle__icon--index" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="0" y="2.5" width="14" height="1.6" rx="0.8" fill="currentColor"/>
-              <rect x="0" y="9.9" width="14" height="1.6" rx="0.8" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="view-toggle__icon view-toggle__icon--thumbnail" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="0" y="0" width="7" height="7" rx="1" fill="currentColor"/>
-              <rect x="0" y="9" width="5" height="5" rx="1" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="view-toggle__label">Index View</span>
-        </button>
-
-        <div class="index-toolbar__filter">
-          <button type="button" class="index-toolbar__btn" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Filter</button>
-
-          <div class="filter-panel" id="filter-panel" hidden>
-            <div class="filter-panel__group">
-              <p class="filter-panel__label">Category</p>
-              <button type="button" class="filter-panel__item" data-filter-category="interaction-design">Interaction Design</button>
-              <button type="button" class="filter-panel__item" data-filter-category="editorial">Editorial</button>
-              <button type="button" class="filter-panel__item" data-filter-category="branding">Branding</button>
-              <button type="button" class="filter-panel__item" data-filter-category="motion">Motion</button>
-              <button type="button" class="filter-panel__item" data-filter-category="concept">Concept</button>
-              <button type="button" class="filter-panel__item" data-filter-category="speculative-design">Speculative Design</button>
-              <button type="button" class="filter-panel__item" data-filter-category="critical-design">Critical Design</button>
-            </div>
-            <div class="filter-panel__group">
-              <p class="filter-panel__label">Year</p>
-              <button type="button" class="filter-panel__item" data-filter-year="2026">2026</button>
-              <button type="button" class="filter-panel__item" data-filter-year="2025">2025</button>
-              <button type="button" class="filter-panel__item" data-filter-year="2024">2024</button>
-              <button type="button" class="filter-panel__item" data-filter-year="2023">2023</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ============ WORK GRID ============ -->
-      <section class="work" aria-label="Selected work">
-        <div class="work-grid-masonry">
-
-          <article class="project" data-ratio="tall" data-span="3" data-cursor-label="View case study" data-project="ting" data-categories="interaction-design" data-year="2025">
-            <a href="ting.html" class="project__image" aria-hidden="true">
-              <img src="projects/ting/ting-animado.gif" alt="" class="project__media" loading="lazy">
-            </a>
-            <div class="project__body">
-              <div class="project__meta">
-                <h2 class="project__title"><a href="ting.html">Ting</a></h2>
-                <p class="project__category">Interaction Design</p>
-                <p class="project__year">2025</p>
-              </div>
-              <p class="project__desc">A wearable-app ecosystem that translates physiological signals into haptic feedback for real-world connection.</p>
-            </div>
-          </article>
-
-          <article class="project" data-ratio="square" data-span="3" data-cursor-label="View case study" data-project="fluid" data-categories="concept speculative-design interaction-design" data-year="2025">
-            <a href="fluid.html" class="project__image" aria-hidden="true">
-              <img src="projects/fluid/fluid-cover2.gif" alt="" class="project__media" loading="lazy">
-            </a>
-            <div class="project__body">
-              <div class="project__meta">
-                <h2 class="project__title"><a href="fluid.html">FLUID.ai</a></h2>
-                <p class="project__category">Concept, Speculative Design, Interaction Design</p>
-                <p class="project__year">2025</p>
-              </div>
-              <p class="project__desc">An affective computing system that translates the emotional states of non-verbal autistic users into multimodal sensory responses for caregivers.</p>
-            </div>
-          </article>
-
-          <article class="project" data-ratio="square" data-span="2" data-cursor-label="View case study" data-project="blindspot" data-categories="critical-design interaction-design" data-year="2025">
-            <a href="blindspot.html" class="project__image" aria-hidden="true">
-              <video src="projects/blindspot/header.mp4" class="project__media" autoplay muted loop playsinline></video>
-            </a>
-            <div class="project__body">
-              <div class="project__meta">
-                <h2 class="project__title"><a href="blindspot.html">Blindspot</a></h2>
-                <p class="project__category">Critical Design, Interaction Design</p>
-                <p class="project__year">2025</p>
-              </div>
-              <p class="project__desc">A website translating twelve concepts from Zuboff&rsquo;s surveillance capitalism into an interactive experience that makes you perform the act of looking.</p>
-            </div>
-          </article>
-
-          <article class="project" data-ratio="tall" data-span="3" data-cursor-label="View case study" data-project="authorship" data-categories="editorial" data-year="2026">
-            <a href="authorship.html" class="project__image" aria-hidden="true">
-              <img src="projects/authorship/main.jpg" alt="" class="project__media" loading="lazy">
-            </a>
-            <div class="project__body">
-              <div class="project__meta">
-                <h2 class="project__title"><a href="authorship.html">A Designer at the End of&hellip;Authorship</a></h2>
-                <p class="project__category">Editorial Design</p>
-                <p class="project__year">2026</p>
-              </div>
-              <p class="project__desc">A collectively-made publication that completes the sentence &lsquo;A designer at the end of&hellip;&rsquo; to question authorship in design.</p>
-            </div>
-          </article>
-
-          <article class="project" data-ratio="square" data-span="3" data-cursor-label="View overview" data-project="azucrinacao" data-categories="branding editorial" data-year="2024">
-            <a href="azucrinacao.html" class="project__image" aria-hidden="true">
-              <img src="projects/azucrinacao/header.gif" alt="" class="project__media" loading="lazy">
-            </a>
-            <div class="project__body">
-              <div class="project__meta">
-                <h2 class="project__title"><a href="azucrinacao.html">Azucrina&ccedil;&atilde;o</a></h2>
-                <p class="project__category">Branding, Editorial Design</p>
-                <p class="project__year">2024</p>
-              </div>
-              <p class="project__desc">A limited-edition music anthology honoring Brazil&rsquo;s artistic resistance under dictatorship through design.</p>
-            </div>
-          </article>
-
-          <article class="project" data-ratio="wide" data-span="3" data-cursor-label="View overview" data-project="alice" data-categories="editorial" data-year="2025">
-            <a href="alice.html" class="project__image" aria-hidden="true">
-              <video src="projects/alice/alice2.mp4" class="project__media" autoplay muted loop playsinline></video>
-            </a>
-            <div class="project__body">
-              <div class="project__meta">
-                <h2 class="project__title"><a href="alice.html">Alice in Wonderland: <br> A Reinterpretation</a></h2>
-                <p class="project__category">Editorial Design</p>
-                <p class="project__year">2025</p>
-              </div>
-              <p class="project__desc">An editorial reinterpretation of &lsquo;Alice in Wonderland&rsquo; using typography as an active, disruptive visual element.</p>
-            </div>
-          </article>
-
-          <article class="project" data-ratio="tall" data-span="2" data-cursor-label="View project" data-project="card" data-categories="critical-design interaction-design" data-year="2026">
-            <a href="card.html" class="project__image" aria-hidden="true">
-              <video src="projects/card/video-card.mp4" class="project__media" autoplay muted loop playsinline></video>
-            </a>
-            <div class="project__body">
-              <div class="project__meta">
-                <h2 class="project__title"><a href="card.html">Still Scrolling</a></h2>
-                <p class="project__category">Critical Design, Interaction Design</p>
-                <p class="project__year">2026</p>
-              </div>
-              <p class="project__desc">A hyphenated designer profile that admits, mid-sentence, to being lost in the very screens it studies.</p>
-            </div>
-          </article>
-
-          <article class="project" data-ratio="tall" data-span="4" data-cursor-label="View overview" data-project="maisedu" data-categories="branding" data-year="2023">
-            <a href="maisedu.html" class="project__image" aria-hidden="true">
-              <img src="projects/maisedu/gif-maisedu.gif" alt="" class="project__media" loading="lazy">
-            </a>
-            <div class="project__body">
-              <div class="project__meta">
-                <h2 class="project__title"><a href="maisedu.html">Maisedu</a></h2>
-                <p class="project__category">Branding</p>
-                <p class="project__year">2023</p>
-              </div>
-              <p class="project__desc">Rebranding for a nonprofit transforming education in Brazil&rsquo;s public school system.</p>
-            </div>
-          </article>
-
-          <article class="project" data-ratio="wide" data-span="3" data-cursor-label="View overview" data-project="chain" data-categories="motion" data-year="2023">
-            <a href="chain.html" class="project__image" aria-hidden="true">
-              <video src="projects/chain/chain-title.mp4" class="project__media" autoplay muted loop playsinline></video>
-            </a>
-            <div class="project__body">
-              <div class="project__meta">
-                <h2 class="project__title"><a href="chain.html">All in a Chain</a></h2>
-                <p class="project__category">Motion Design</p>
-                <p class="project__year">2023</p>
-              </div>
-              <p class="project__desc">Reimagined opening credits for Scorsese&rsquo;s After Hours through motion design and typographic chaos.</p>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <p class="credit">© ellen damazio, 2026 — designed &amp; coded</p>
-
-      <footer class="site-footer">
-        <div class="site-footer__contact">
-          <a href="mailto:ellensdamazio@gmail.com" class="site-footer__link">Contact</a>
-          <a href="https://www.linkedin.com/in/ellendamazio" target="_blank" rel="noopener" class="site-footer__link">LinkedIn</a>
-          <a href="img/cv_EllenDamazio.pdf" target="_blank" rel="noopener" class="site-footer__link">CV</a>
-        </div>
-        <p class="site-footer__credit">© ellen damazio, 2026 &mdash; designed &amp; coded</p>
-      </footer>
-
-    </div>
-  </main>
-
-  <a href="#main" class="project-nav__top" data-scroll-top><span class="project-nav__icon" aria-hidden="true">&#8593;</span>Back to top</a>
-
-  <div class="cursor-ball" aria-hidden="true">
-    <span class="cursor-dot"></span>
-    <span class="cursor-label"></span>
-  </div>
-
-  <script src="javascript/portfolio.js" defer></script>
+<body class="home">
+<canvas aria-hidden="true" id="wall"></canvas>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+<header class="masthead">
+<div class="masthead__id">
+<a class="masthead__name" href="index.html">Ellen Damazio</a>
+<p class="masthead__role">Interaction &amp; Visual Designer</p>
+</div>
+<p class="masthead__bio">Multidisciplinary designer working across interaction, editorial and brand, designing how people meet and make sense of information.</p>
+<nav aria-label="Sections" class="masthead__nav">
+<a aria-current="page" href="index.html">Work</a>
+<a href="fun.html">Fun</a>
+<a href="about.html">About</a>
+</nav>
+<nav aria-label="Links" class="masthead__links">
+<a data-copy-email="" href="mailto:ellensdamazio@gmail.com"><span data-copy-label="">Email</span> ↗</a>
+<a href="https://www.linkedin.com/in/ellendamazio" rel="noopener" target="_blank">LinkedIn ↗</a>
+<a href="img/cv_EllenDamazio.pdf" rel="noopener" target="_blank">Resume ↗</a>
+</nav>
+<div class="masthead__right">
+<span class="clock" data-clock="">Lisbon</span>
+</div>
+</header>
+<main id="main">
+<h1 class="visually-hidden">Ellen Damazio, Interaction &amp; Visual Designer</h1>
+<div class="index-head">
+<p class="index-head__count mono" aria-live="polite">Work, <span data-count="">10</span> projects</p>
+<div aria-label="Filter projects" class="filter" role="group">
+<button aria-pressed="true" class="filter__pill" data-filter="all" type="button">All</button>
+<button aria-pressed="false" class="filter__pill" data-filter="interaction" type="button">Digital</button>
+<button aria-pressed="false" class="filter__pill" data-filter="editorial" type="button">Editorial</button>
+<button aria-pressed="false" class="filter__pill" data-filter="branding" type="button">Identity</button>
+<button aria-pressed="false" class="filter__pill" data-filter="motion" type="button">Motion</button>
+</div>
+</div>
+<div class="index" data-index="">
+<div aria-hidden="true" class="index__cols mono"><span>No.</span><span>Project</span><span>In one line</span><span>Tags</span><span>Year</span></div>
+<ol class="index__list">
+<!-- PULSE hidden until it is ready. To bring it back: uncomment, renumber the rows and set the count to 11.
+<li class="row" data-categories="interaction">
+<a class="row__link" href="pulse.html">
+<span class="row__num">01</span>
+<span class="row__name">PULSE</span>
+<span class="row__line">Switch PULSE on, go play.</span>
+<span class="row__tags"><span class="tag tag--ux">Product design</span></span>
+<span class="row__year">2026</span>
+<span class="row__media"><picture><source media="(prefers-reduced-motion: reduce)" srcset="projects/pulse/pulse-cover-still.svg"/><img alt="" height="1080" src="projects/pulse/pulse-cover.svg" width="1920"/></picture></span>
+</a>
+</li>
+-->
+<li class="row" data-categories="interaction">
+<a class="row__link" href="ting.html">
+<span class="row__num">01</span>
+<span class="row__name">Ting</span>
+<span class="row__line">Forget swiping: let Ting match you with the right people.</span>
+<span class="row__tags"><span class="tag tag--interaction">Interaction design</span></span>
+<span class="row__year">2024/25</span>
+<span class="row__media"><video aria-hidden="true" autoplay="" loop="" muted="" playsinline="" preload="metadata" poster="projects/ting/ting-hero-2026-poster.jpg" src="projects/ting/ting-hero-2026.mp4"></video></span>
+</a>
+</li>
+<li class="row" data-categories="editorial">
+<a class="row__link" href="authorship.html">
+<span class="row__num">02</span>
+<span class="row__name">A Designer at the End of… Authorship</span>
+<span class="row__line">Four designers, one book, and the question of who gets to sign it.</span>
+<span class="row__tags"><span class="tag tag--publication">Publication</span><span class="tag tag--risograph">Risograph</span></span>
+<span class="row__year">2025/26</span>
+<span class="row__media"><img alt="" loading="lazy" src="projects/authorship/main.jpg"/></span>
+</a>
+</li>
+<li class="row" data-categories="editorial">
+<a class="row__link" href="alice.html">
+<span class="row__num">03</span>
+<span class="row__name">Alice in Wonderland</span>
+<span class="row__line">Down the rabbit hole, one stitch at a time.</span>
+<span class="row__tags"><span class="tag tag--publication">Publication</span></span>
+<span class="row__year">2025/26</span>
+<span class="row__media"><video aria-hidden="true" autoplay="" loop="" muted="" playsinline="" preload="metadata" src="projects/alice/alice2.mp4"></video></span>
+</a>
+</li>
+<li class="row" data-categories="interaction" style="--mark: var(--ink-violet)">
+<a class="row__link" href="fluid.html">
+<span class="row__num">04</span>
+<span class="row__name">FLUID.ai</span>
+<span class="row__line">Less guessing, more caring.</span>
+<span class="row__tags"><span class="tag tag--ux">UX design</span><span class="tag tag--speculative">Speculative design</span></span>
+<span class="row__year">2025/26</span>
+<span class="row__media"><video aria-hidden="true" autoplay="" loop="" muted="" playsinline="" poster="projects/fluid/fluid-home-poster.jpg" preload="metadata" src="projects/fluid/fluid-home.mp4"></video></span>
+</a>
+</li>
+<li class="row" data-categories="branding interaction">
+<a class="row__link" href="pabul.html">
+<span class="row__num">05</span>
+<span class="row__name">Pabul</span>
+<span class="row__line">How much spice can you take?</span>
+<span class="row__tags"><span class="tag tag--branding">Visual identity</span><span class="tag tag--web">Web design</span></span>
+<span class="row__year">2025/26</span>
+<span class="row__media"><video aria-hidden="true" autoplay="" loop="" muted="" playsinline="" poster="projects/pabul/page/pabul-cover-poster.jpg" preload="metadata" src="projects/pabul/page/pabul-cover.mp4"></video></span>
+</a>
+</li>
+<li class="row" data-categories="interaction" style="--mark: var(--ink-violet)">
+<a class="row__link" href="card.html">
+<span class="row__num">06</span>
+<span class="row__name">Still Scrolling</span>
+<span class="row__line">My business card has a short attention span.</span>
+<span class="row__tags"><span class="tag tag--web">Web design</span><span class="tag tag--speculative">Speculative design</span></span>
+<span class="row__year">2025/26</span>
+<span class="row__media"><video aria-hidden="true" autoplay="" loop="" muted="" playsinline="" preload="metadata" src="projects/card/video-card.mp4"></video></span>
+</a>
+</li>
+<li class="row" data-categories="interaction">
+<a class="row__link" href="blindspot.html">
+<span class="row__num">07</span>
+<span class="row__name">Blindspot</span>
+<span class="row__line">You only see what you’re searching for.</span>
+<span class="row__tags"><span class="tag tag--web">Web design</span><span class="tag tag--speculative">Critical design</span></span>
+<span class="row__year">2024/25</span>
+<span class="row__media"><video aria-hidden="true" autoplay="" loop="" muted="" playsinline="" preload="metadata" src="projects/blindspot/header.mp4"></video></span>
+</a>
+</li>
+<li class="row" data-categories="branding">
+<a class="row__link" href="azucrinacao.html">
+<span class="row__num">08</span>
+<span class="row__name">Azucrinação</span>
+<span class="row__line">MPB with a post-punk attitude.</span>
+<span class="row__tags"><span class="tag tag--branding">Visual identity</span><span class="tag tag--branding">Packaging</span></span>
+<span class="row__year">2024/25</span>
+<span class="row__media"><img alt="" loading="lazy" src="projects/azucrinacao/header.gif"/></span>
+</a>
+</li>
+<li class="row" data-categories="branding">
+<a class="row__link" href="maisedu.html">
+<span class="row__num">09</span>
+<span class="row__name">Maisedu</span>
+<span class="row__line">A new look for a nonprofit that never sat still.</span>
+<span class="row__tags"><span class="tag tag--branding">Visual identity</span><span class="tag tag--social">Social media</span></span>
+<span class="row__year">2023</span>
+<span class="row__media"><video aria-hidden="true" autoplay="" loop="" muted="" playsinline="" preload="metadata" src="projects/maisedu/gif-maisedu.mp4"></video></span>
+</a>
+</li>
+<li class="row" data-categories="motion">
+<a class="row__link" href="chain.html">
+<span class="row__num">10</span>
+<span class="row__name">All in a Chain</span>
+<span class="row__line">Scorsese made the film. We just redid the opening.</span>
+<span class="row__tags"><span class="tag tag--motion">Motion</span></span>
+<span class="row__year">2023/24</span>
+<span class="row__media"><video aria-hidden="true" autoplay="" loop="" muted="" playsinline="" preload="metadata" src="projects/chain/chain-title.mp4"></video></span>
+</a>
+</li>
+</ol>
+</div>
+</main>
+<footer class="footer">
+<span>© 2026 Ellen Damazio</span>
+<nav aria-label="Contact" class="footer__links">
+<a href="https://www.linkedin.com/in/ellendamazio" rel="noopener" target="_blank">LinkedIn</a>
+<a data-copy-email="" href="mailto:ellensdamazio@gmail.com">Email</a>
+<a href="img/cv_EllenDamazio.pdf" rel="noopener" target="_blank">Resume</a>
+</nav>
+</footer>
+</div>
+<script defer="" src="javascript/portfolio.js"></script>
 </body>
-</html>
+
