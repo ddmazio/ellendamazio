@@ -1139,3 +1139,72 @@ html { scroll-padding-top: calc(var(--masthead-h, 64px) + 14px); }
   .watches figure > div { padding: 16px 10px; }
   .part__trio--rows { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
 }
+
+/* FLUID.ai diagrams, in HTML: real text, and a vertical version on phones */
+.case-section__body :is(.guess, .system, .flow) :is(p, ul, ol, h3) { margin: 0; }
+:is(.guess, .flow) :is(ul, ol) { list-style: none; padding: 0; }
+.guess { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; }
+.guess__head { color: var(--ink-2); font-size: var(--fs-small); line-height: 21px; padding-bottom: 12px; }
+.guess ul { display: grid; grid-template-rows: repeat(4, 72px); }
+.guess li { display: flex; align-items: center; height: 56px; margin: 8px 0; padding: 0 20px; background: var(--placeholder); font-size: var(--fs-card); }
+.guess__web { width: 100%; height: 288px; }
+.guess__web path { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+.system { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+.system__node { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 20px; background: var(--placeholder); font-size: var(--fs-small); line-height: 21px; }
+.system__node strong { font-size: var(--fs-card); line-height: 24px; font-weight: 500; }
+.system__node span { color: var(--ink-nav); }
+.case-section__body .system__node img { width: calc(100% + 40px); max-width: none; height: auto; aspect-ratio: 1; object-fit: cover; margin: -20px -20px 12px; }
+.system__node--lamp { justify-content: flex-start; }
+.system__link { display: flex; flex-direction: column; justify-content: center; gap: 44px; padding: 0 14px; font-size: var(--fs-small); line-height: 20px; text-align: center; }
+.system__link p { position: relative; padding-bottom: 14px; }
+.system__link p::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink); }
+.system__link p::after { content: ""; position: absolute; bottom: -4px; border: 4.5px solid transparent; }
+.system__to::after { right: -4px; border-left: 8px solid var(--ink) !important; border-right-width: 0 !important; }
+.system__from::after { left: -4px; border-right: 8px solid var(--ink) !important; border-left-width: 0 !important; }
+.system__return { grid-column: 1 / -1; position: relative; height: 44px; margin: 10px 10% 14px !important; border: 1px solid var(--ink); border-top: 0; text-align: center; font-size: var(--fs-small); line-height: 20px; }
+.system__return::before { content: ""; position: absolute; left: -5px; top: -4px; border: 4.5px solid transparent; border-top-width: 0; border-bottom: 8px solid var(--ink); }
+.system__return span { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); padding: 0 12px; background: var(--paper); white-space: nowrap; }
+
+.flow__main, .flow__branch { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.flow__branch { margin-top: 56px; }
+.flow__branch ol { grid-column: 3 / span 3; display: grid; grid-template-columns: subgrid; }
+.flow__why { grid-column: span 2; align-self: center; padding-right: 24px; font-size: var(--fs-body); line-height: 1.6; }
+.flow__why h3 { font-size: var(--fs-card); line-height: 24px; font-weight: 500; margin-bottom: 6px !important; }
+.flow__label { font-size: var(--fs-small); line-height: 20px; padding-bottom: 12px; }
+.flow__note { padding-top: 10px; color: var(--ink-2); font-size: var(--fs-small); line-height: 20px; }
+.case-section__body .flow img { display: block; width: 100%; height: auto; }
+.case-section__body .flow__lamp { aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 12px; }
+
+@media (max-width: 899px) {
+  .guess { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1fr); }
+  .guess ul { grid-template-rows: repeat(4, 60px); }
+  .guess li { height: 48px; margin: 6px 0; padding: 0 12px; font-size: var(--fs-body); }
+  .guess__web { height: 240px; }
+  .system { grid-template-columns: minmax(0, 1fr); }
+  .system__node--lamp { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 16px; align-content: center; padding: 0; padding-right: 16px; }
+  .case-section__body .system__node--lamp img { grid-row: 1 / span 2; width: 120px; margin: 0; }
+  .system__node--lamp strong { align-self: end; }
+  .system__node--lamp span { align-self: start; }
+  .system__link { flex-direction: row; gap: 0; padding: 12px 0; text-align: left; }
+  .system__link p { flex: 1; padding: 4px 12px 4px 22px; }
+  .system__link p::before { left: 8px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+  .system__to::after { left: 4px; right: auto; bottom: -1px; border: 4.5px solid transparent !important; border-bottom-width: 0 !important; border-top: 8px solid var(--ink) !important; }
+  .system__from::after { left: 4px; bottom: auto; top: -1px; border: 4.5px solid transparent !important; border-top-width: 0 !important; border-bottom: 8px solid var(--ink) !important; }
+  .system__return { height: auto; margin: 0 !important; padding: 14px 0 0; border: 0; text-align: left; }
+  .system__return::before { display: none; }
+  .system__return span { position: static; transform: none; padding: 0; white-space: normal; }
+  .system__return span::before { content: "↑ "; }
+  .flow__main { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .flow__main li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-items: center; }
+  .flow__main :is(.flow__label, .flow__note) { grid-column: 1 / -1; }
+  .case-section__body .flow__lamp { aspect-ratio: 495 / 605; margin-bottom: 0; }
+  .flow__branch { grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
+  .flow__branch ol { grid-column: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
+  .flow__why { grid-column: 1; padding: 0; }
+}
+/* Narrow desktops: the labels take two lines, so keep the images aligned */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .flow__label { min-height: 56px; }
+  .flow__main .flow__label { min-height: 76px; }
+}
