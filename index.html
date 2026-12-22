@@ -3,15 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>
-    // Intro only on the first visit (?intro forces it again, for testing)
-    (function () {
-      var seen = false; try { seen = localStorage.getItem("ed.introSeen") === "1"; } catch (e) {}
-      var force = /[?&]intro\b/.test(location.search);
-      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.documentElement.className = (seen && !force) || reduce ? "no-intro" : "intro-on";
-    })();
-  </script>
   <title>Ellen Damazio</title>
   <meta content="Ellen Damazio, Multidisciplinary Product &amp; Interaction Designer" name="title"/>
   <meta content="Ellen Damazio is a multidisciplinary designer crafting clear, engaging digital experiences, from interaction and editorial design to branding and motion. Explore selected work in UX, critical design, and visual storytelling." name="description"/>
@@ -61,7 +52,6 @@
   <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body class="home">
-<canvas aria-hidden="true" id="wall"></canvas>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="page">
 <header class="masthead">
