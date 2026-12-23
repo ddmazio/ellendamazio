@@ -38,6 +38,12 @@
   </url>
 
   <url>
+    <loc>https://ellendamazio.com/pabul.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://ellendamazio.com/card.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
