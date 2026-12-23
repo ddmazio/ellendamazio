@@ -342,6 +342,9 @@ ul, ol { margin: 0; padding: 0; }
 .gallery > * { grid-column: span 1; width: 100%; margin: 0; background: var(--placeholder); }
 .gallery > .is-full, .gallery > :only-child { grid-column: 1 / -1; }
 .gallery img, .gallery video { width: 100%; }
+/* Azucrinação: a row of stickers on the same cream as the record and the album */
+.gallery > .stickers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; padding: 56px 48px; background: #FCF4E5; }
+.stickers img { height: auto; box-shadow: 2px 3px 8px rgba(26, 26, 26, .18); }
 .case-note { margin-top: 32px; max-width: 84ch; color: var(--ink-2); font-size: var(--fs-ui); }
 .case-note a { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -579,6 +582,7 @@ ul, ol { margin: 0; padding: 0; }
   .case-section { grid-template-columns: 1fr; row-gap: 8px; }
   .gallery { grid-template-columns: 1fr; }
   .gallery > * { grid-column: 1 / -1; }
+  .gallery > .stickers { grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 24px 20px; }
   .project-images-row, .project-donut, .project-benchmark-item { grid-template-columns: 1fr; }
   .project-stage__frame { aspect-ratio: 4 / 5; }
   .case-section__body .project-stage__frame video { max-width: 46%; object-fit: contain; }
