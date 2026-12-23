@@ -22,6 +22,12 @@
       const done = () => m.classList.add("is-loaded");
       m.addEventListener(m.tagName === "VIDEO" ? "loadeddata" : "load", done, { once: true });
       m.addEventListener("error", done, { once: true });
+      // phones may block the video (Low Power Mode), so the still image is enough to show it (23/dec/2026)
+      if (m.tagName === "VIDEO" && m.poster) {
+        const still = new Image();
+        still.onload = still.onerror = done;
+        still.src = m.poster;
+      }
     });
   }
 
@@ -36,7 +42,11 @@
       if (bio) root.setProperty("--bio-left", bio.getBoundingClientRect().left + "px");
     };
     setH();
-    if ("ResizeObserver" in window) new ResizeObserver(setH).observe(masthead);
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(setH);
+      // the clock gets its city after load and pushes the bio, so watch it too (23/dec/2026)
+      [masthead, bio, masthead.querySelector(".masthead__right")].forEach((el) => el && ro.observe(el));
+    }
     else addEventListener("resize", setH);
 
     // Phones: the bio and the links leave the fixed bar and scroll with the page (18/dec/2026)

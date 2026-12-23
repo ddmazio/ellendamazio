@@ -432,7 +432,7 @@ ul, ol { margin: 0; padding: 0; }
 .project-stage__shot { height: 88%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .case-section__body .project-stage__shot img { height: calc(100% - 24px); width: auto; border-radius: 14px; }
 .project-stage__shot span { font-family: var(--font-mono); font-size: var(--fs-mono); line-height: 16px; color: var(--ink); }
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .case-section__body .project-stage--side { grid-template-columns: 1fr; }
   .case-section__body .project-stage--side figcaption { margin-top: 12px; }
   .case-section__body .project-stage--side .project-stage__frame { aspect-ratio: 4 / 5; }
@@ -1203,4 +1203,67 @@ html { scroll-padding-top: calc(var(--masthead-h, 64px) + 14px); }
 @media (min-width: 900px) and (max-width: 1279px) {
   .flow__label { min-height: 56px; }
   .flow__main .flow__label { min-height: 76px; }
+}
+
+/* =========================================================
+   Responsive pass (23/dec/2026)
+   ========================================================= */
+/* Phones and tablets: bigger touch areas around the text links, same look */
+@media (max-width: 899px) {
+  :is(.masthead__name, .masthead__nav a, .masthead__links a, .footer__links a, .case-ctas a, .pager a) { position: relative; }
+  :is(.masthead__name, .masthead__nav a, .masthead__links a, .footer__links a, .case-ctas a, .pager a)::after { content: ""; position: absolute; inset: -11px -7px; }
+  .masthead__name::after { inset: -14px -10px -20px; }
+  .masthead__nav a::after { inset: -8px -7px -13px; }
+  .case-ctas { row-gap: 20px; }
+  .pager { gap: 24px; }
+}
+
+/* Tablets and phones on their side: name, sections and clock share one line */
+@media (min-width: 600px) and (max-width: 899px) {
+  .masthead.is-compact { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "id nav right"; column-gap: 40px; }
+
+  /* The ficha in three columns */
+  .ficha, .ficha:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: none; }
+  .ficha .ficha__item { grid-area: auto; }
+
+  /* Galleries keep their pairs, stickers go back to one row */
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery > * { grid-column: span 1; }
+  .gallery > .is-full, .gallery > :only-child { grid-column: 1 / -1; }
+  .gallery > .stickers { grid-template-columns: repeat(6, 1fr); padding: 32px 28px; }
+
+  .about__info { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+
+  /* Cases: images side by side again, text in one column */
+  .part { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .part > * { grid-column: 1 / -1; }
+  .part > .part__fig:not(.part__fig--full):has(+ .part__fig:not(.part__fig--full)),
+  .part > .part__fig:not(.part__fig--full) + .part__fig:not(.part__fig--full) { grid-column: span 1; }
+  .part--two > .part__col { grid-column: span 1; }
+  .part--three { row-gap: 48px; }
+  .pager { flex-direction: row; justify-content: space-between; }
+  .part__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .swatches { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .orbs, .part__story.watches { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .part__trio--rows, .part__story--five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case-section__body .part__fig--full:not(.part__fig--tall) .project-stage__frame { aspect-ratio: 1131 / 720; }
+  .part__trio:has(.part__fig--tall), .part__stats, .part__trio.part__ideas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; }
+  .part__trio.part__ideas { column-gap: 24px; }
+  .case-section__body .part__trio .part__fig--tall .project-stage__frame { height: 440px; }
+  .flow__main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+  .flow__main li { align-content: start; }
+}
+
+/* Home on tablets: two columns, the year next to the tags so every title fits on one line */
+@media (min-width: 740px) and (max-width: 899px) {
+  .index__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 20px; }
+  .row__link { grid-template-areas: "num name name" "media media media" "tags tags year" "line line line"; }
+  body.home .row__name { font-size: 24px; white-space: nowrap; }
+}
+
+/* Narrow desktops: the links stay on one line */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .masthead { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) max-content max-content max-content; }
+  .masthead :is(.masthead__nav, .masthead__links) { flex-wrap: nowrap; }
 }
